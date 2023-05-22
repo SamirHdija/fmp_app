@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('demands', function (Blueprint $table) {
+        Schema::create('demandes', function (Blueprint $table) {
             $table->id();
             $table->string("intituleD");
-            $table->dateTime('dateDemande', $precision = 0);
-            $table->dateTime('dateValidation', $precision = 0);
-            $table->dateTime('dateLivraison', $precision = 0);
+            $table->dateTime('dateDemande');
+            $table->dateTime('dateValidation');
+            $table->dateTime('dateLivraison');
             $table->string('d_eta');
-            $table->string('d_description');           
-            $table->foreignId('student_id')->constrained('students');        
+            $table->string('d_description');
+            $table->string('codeEtd');
             $table->timestamps();
         });
     }
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('demands');
+        Schema::dropIfExists('demandes');
     }
 };

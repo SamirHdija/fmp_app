@@ -1,9 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Student;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
+
 class HomeController extends Controller
 {
     /**
@@ -22,10 +22,14 @@ class HomeController extends Controller
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index()
-    {   
-        return view('home');        
+    {
+        $students = Student::all();
+        return view('students.index')->with([
+            'students' => $students
+        ]);
     }
-
-
-     
+    /* public function indexUser()
+    {
+        return view('users.home');
+    } */
 }

@@ -254,7 +254,7 @@ return [
     */
 
     'use_route_url' => false,
-    'dashboard_url' => 'home',
+    'dashboard_url' => 'students',
     'logout_url' => 'logout',
     'login_url' => 'login',
     'register_url' => 'register',
@@ -323,27 +323,27 @@ return [
         ['header' => 'account_settings'],
         [
             'text' => 'tableau de bord',
-            'url'  => '/home',
+            'url'  => '/students',
             'icon' => 'fas fa-fw fa-home',            
         ],
-        [
+       /*  [
             'text' => 'Recherche Etudiant',
             'url'  => 'admin/settings',
             'icon' => 'fas fa-fw fa-search',
-        ],
+        ], */
         [
             'text' => 'Attestation de stage',
-            'url'  => 'admin/settings',
+            'url'  => 'Attestation-de-stage',
             'icon' => 'fas fa-fw fa-file',      
-        ],
+        ],        
         [
-            'text' => 'Releve des notes',
-            'url'  => 'admin/settings',
+            'text' => 'Releve de notes',
+            'url'  => 'Releves-de-notes',
             'icon' => 'fas fa-fw fa-file',
         ],
         [
             'text' => 'Importation',
-            'url'  => '/admin/import',
+            'url'  => 'students/importCsv',
             'icon' => 'fas fa-fw fa-upload',
         ],
         /* [

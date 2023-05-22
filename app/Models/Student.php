@@ -8,20 +8,25 @@ use Illuminate\Database\Eloquent\Model;
 class Student extends Model
 {
     use HasFactory;
+
+
     protected $fillable = [
-        'nom', // add any other attributes that you want to allow mass assignment for
         'apogee',
+        'cne',
         'niveau',
+        'prenom',
+        'nom',
         'genre',
         'datenaissance',
-        'telephone',
-        'address',
         'email_perso',
         'email_academic',
-        'password'
+        'address',
+        'telephone',
+        'password',
+        'date_debut',
+        'date_fin',
+        'description'
     ];
-
-
 
 
     public function modules()
@@ -35,10 +40,14 @@ class Student extends Model
     public function historiques()
     {
         return $this->hasMany(Historique::class);
-    } 
+    }
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class);
+    }
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'email', 'email_academic');
     }
 }

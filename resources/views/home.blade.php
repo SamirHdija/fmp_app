@@ -9,20 +9,18 @@
 @section('content')
     <div class="row">
         <div class="col-md-4">
- 
             <div class="small-box bg-info">
                 <div class="inner">
                     <h3>{{\App\Models\Student::count()}}</h3>
-                    <p>Total des etudiants</p>
+                    <p>Students</p>
                 </div>
                 <div class="icon">
                     <i class="fas fa-users"></i>
                 </div>
-                <a href="{{url('/admin/students')}}" class="small-box-footer">
+                <a href="{{url('/students')}}" class="small-box-footer">
                     More info <i class="fas fa-arrow-circle-right"></i>
                 </a>
             </div>
-            
         </div>
     </div>
 @stop

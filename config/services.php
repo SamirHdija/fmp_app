@@ -31,4 +31,16 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'google' => [
+        'client_id' => '694225213745-29ojdhhuhaveu5g1n687pe9stp5gs4gi.apps.googleusercontent.com',
+        'client_secret' => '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',
+        'redirect' => 'http://127.0.0.1:8000/auth/google/callback',
+    ],
+
+    'recaptcha' => [
+        'site_key' => env('RECAPTCHA_SITE_KEY'),
+        'secret_key' => env('RECAPTCHA_SECRET_KEY'),
+    ],
+
+
 ];

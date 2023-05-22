@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
                 $table->integer('apogee'); 
                 $table->string('cne');
-                $table->string('niveau');
+                $table->string('niveau'); 
                 $table->string('prenom');
                 $table->string('nom');
                 $table->string('genre');
@@ -25,10 +25,9 @@ return new class extends Migration
                 $table->string('address');
                 $table->integer('telephone');
                 $table->string('password');
-                $table->dateTime('createdS',$precision = 0);
-                $table->dateTime('updatedS',$precision = 0);
-                $table->foreignId('user_id')
-                ->constrained('users');                
+                $table->dateTime('date_debut');
+                $table->dateTime('date_fin');  
+                $table->string('description');                           
             $table->timestamps();
         });
     }

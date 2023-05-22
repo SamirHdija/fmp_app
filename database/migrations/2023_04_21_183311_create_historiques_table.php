@@ -13,11 +13,9 @@ return new class extends Migration
     {
         Schema::create('historiques', function (Blueprint $table) {
             $table->id();
-            $table->dateTime("dateTache",$precision = 0);
-            $table->integer("codeUser");
-            $table->string("DescriptionTache");
-            $table->foreignId('student_id')
-            ->constrained('students');
+            $table->dateTime("date_tache");
+            $table->integer("info_user");
+            $table->string("description_tache");           
             $table->timestamps();
         });
     }

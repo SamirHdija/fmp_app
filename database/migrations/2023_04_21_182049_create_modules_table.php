@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();         
             $table->string('codeM');
             $table->string('intituleM');
-            $table->decimal('noteM', $precision = 2, $scale = 2);
+            $table->decimal('noteM');
             $table->string('mentionM');
             $table->string('resultat');
-            $table->foreignId('student_id')->constrained('students');         
+            $table->string('codeEtd');     
             $table->timestamps();
         });
     }

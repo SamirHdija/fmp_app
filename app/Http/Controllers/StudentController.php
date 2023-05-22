@@ -2,14 +2,22 @@
 
 namespace App\Http\Controllers;
 
+
 use Illuminate\Http\Request;
 use App\Models\Student;
+use App\Models\Module;
+use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\MyExcelImport;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
+
 
 class StudentController extends Controller
 {
     //
 
-      /**
+    /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
@@ -19,7 +27,7 @@ class StudentController extends Controller
         $students = Student::all();
         return view('students.index')->with([
             'students' => $students
-        ]);      
+        ]);
     }
 
     /**
@@ -38,19 +46,16 @@ class StudentController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+
+    public function import(Request $request)
     {
-    $file = $request->file('csv_file');
-    $csvData = file_get_contents($file);
-    $rows = array_map('str_getcsv', explode("\n", $csvData));
-    $header = array_shift($rows);
 
-    foreach ($rows as $row) {
-        $data = array_combine($header, $row);
-        Student::create($data);
-    }
+        $request->validate(['excel_file' => 'require|mimes:xlsx']);
+        $file = $request->file('file');
 
-    return redirect()->back();
+        Excel::import(new MyExcelImport(), $file);
+
+        return redirect()->back()->with('success', 'Import successful.');
     }
 
     /**
@@ -61,12 +66,24 @@ class StudentController extends Controller
      */
     public function show($id)
     {
-        //
+        //    
         $student = Student::where('id', $id)->first();
         return view("students.show")->with([
-            "student" => $student
+            "student" => $student,
         ]);
     }
+
+
+  /*   public function toShowReleveNotes($cne)
+    {
+        $student = Student::where('cne', $cne)->first();
+        $modules = Module::where('codeEtd', $student->cne)->get();
+        return view("students.show")->with([
+            
+            "student" => $student,
+            
+        ]);
+    } */
 
     /**
      * Show the form for editing the specified resource.
@@ -103,7 +120,7 @@ class StudentController extends Controller
             'address' => 'required',
             'email_perso' => 'required',
             'email_academic' => 'required',
-            'password' => 'required',                        
+            'password' => 'required',
         ]);
         $data = $request->except(['_token', '_method']);
         $student->update($data);
@@ -121,10 +138,49 @@ class StudentController extends Controller
     public function destroy($id)
     {
         //
-      /*   $student = Student::where('id', $id)->first();
+        /*   $student = Student::where('id', $id)->first();
         $student->delete();
         return redirect()->route("students.index")->with([
             "success" => "Student deleted successfully"
         ]); */
+    }
+
+    public function getattestationdestage($id)
+    {
+        $student = Student::where('id', $id)->first();
+        return view("students.attestationdestage")->with([
+            "student" => $student
+        ]);
+    }
+
+    public function getrelevesdenotes($cne)
+    {                 
+        $student = Student::where('cne', $cne)->first();
+        $modules = Module::where('codeEtd', $student->cne)->get();
+        
+        return view("students.relevesdenotes")->with([
+            "modules" => $modules,
+            "student" => $student
+        ]);
+    }
+    /***********************Student*********************/
+    public function showStudent()
+    {
+        /*  $email = auth()->user()->email;
+        $student = Student::where('email_academic', $email)->first();
+        return view("users.home")->with([
+            "student" => $student
+        ]); */
+
+        $user_email = auth()->user()->email;
+
+
+        $student = DB::table('students')
+            ->join('users', 'students.email_academic', '=', 'users.email')
+            ->join('modules', 'students.cne', '=', 'modules.codeEtd')
+            ->select('students.*', 'users.name', 'modules.*')
+            ->where('users.email', '=', $user_email)
+            ->first();
+        return view('users.home', compact('student'));
     }
 }

@@ -1,9 +1,12 @@
 @extends('adminlte::page')
 
+
+<!-- @section('plugins.Datatables', true) -->
+
 @section('title', 'Dashboard')
 
 @section('content_header')
-    <h1>Dashboard</h1>
+    <h1> </h1>
 @stop
 
 @section('content')
@@ -48,7 +51,7 @@
                                             <i class="fas fa-edit"></i>
                                         </a>          
                                     
-                                        <a href="{{route("students.show",$student->id)}}"
+                                        <a href="{{ route('students.show', ['id' => $student->id ?? '', 'cne' => $student->cne ?? '']) }}"
                                             class="btn btn-sm btn-primary">
                                             <!-- <i class="fas fa-eye"></i> -->Profiel
                                         </a>

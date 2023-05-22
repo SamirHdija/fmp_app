@@ -21,6 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'social_id',
+        'social_type',
     ];
 
     /**
@@ -44,11 +46,12 @@ class User extends Authenticatable
     public function students()
     {
         return $this->hasMany(Student::class);
-    }  
-    
- /*    public function isAdmin()
+    }
+
+
+
+    /*    public function isAdmin()
     {
     return $this->role === 'admin';
     } */
-
 }
